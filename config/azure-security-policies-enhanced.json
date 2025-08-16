@@ -120,7 +120,7 @@
               "protocol": "Tcp",
               "sourcePortRange": "*",
               "destinationPortRange": "22",
-              "sourceAddressPrefix": "YOUR_MANAGEMENT_IP_RANGE",
+              "sourceAddressPrefix": "172.207.24.178/32",
               "destinationAddressPrefix": "*"
             },
             {
