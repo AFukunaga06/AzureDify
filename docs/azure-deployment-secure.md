@@ -58,7 +58,7 @@ az network nsg rule create \
   --name allow-ssh \
   --protocol tcp \
   --direction inbound \
-  --source-address-prefix 'YOUR_IP_RANGE' \
+  --source-address-prefix '172.207.24.178/32' \
   --source-port-range '*' \
   --destination-address-prefix '*' \
   --destination-port-range 22 \

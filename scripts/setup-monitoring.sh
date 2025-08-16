@@ -416,7 +416,7 @@ from email.mime.multipart import MIMEMultipart
 class ThreatDetector:
     def __init__(self):
         self.redis_client = redis.Redis(host='localhost', port=6379, db=1)
-        self.log_analytics_endpoint = "YOUR_LOG_ANALYTICS_ENDPOINT"
+        self.log_analytics_endpoint = "https://api.loganalytics.io"
         self.alert_email = "afky5906@gmail.com"
     
     def check_brute_force_attacks(self):
