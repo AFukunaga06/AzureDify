@@ -332,9 +332,10 @@ deploy_dify_config() {
     
     # 設定ファイルの転送
     scp -o StrictHostKeyChecking=no \
-        docker-compose.azure-secure.yml \
-        .env.secure \
-        security-checklist.md \
+        config/docker-compose.azure-secure.yml \
+        config/.env.secure.example \
+        docs/security-checklist.md \
+        nginx/nginx-secure.conf \
         azureuser@$VM_IP:/home/azureuser/
     
     # デプロイメントスクリプトの作成
@@ -458,6 +459,15 @@ http {
     }
 }
 NGINX_EOF
+
+cp .env.secure.example .env.secure
+cp nginx-secure.conf nginx.conf
+
+# 必要なディレクトリの作成
+mkdir -p volumes/{postgres,redis,weaviate,app,sandbox}/{data,logs}
+mkdir -p logs/{nginx,dify}
+mkdir -p ssl/postgres
+mkdir -p config/fluentd
 
 # Dify サービスの起動
 docker compose -f docker-compose.azure-secure.yml up -d
