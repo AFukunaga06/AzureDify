@@ -19,7 +19,7 @@ AzureDifyプロジェクトへの貢献ありがとうございます！この�
 
 ```bash
 # リポジトリのフォーク後、クローン
-git clone https://github.com/YOUR_USERNAME/AzureDify.git
+git clone https://github.com/AFukunaga06/AzureDify.git
 cd AzureDify
 
 # 開発ブランチの作成

@@ -62,7 +62,7 @@ docker-compose -f config/docker-compose.azure.yml logs
 ### Azure ログ
 ```bash
 # Azure CLI でのエラー出力があれば貼り付けてください
-az activity-log list --resource-group YOUR_RESOURCE_GROUP
+az activity-log list --resource-group dify-production-rg
 ```
 
 ## 🔍 トラブルシューティング
