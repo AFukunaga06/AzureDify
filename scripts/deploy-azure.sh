@@ -10,10 +10,10 @@ SUBSCRIPTION_ID="beb16998-bf75-42f2-b6c6-8bafc55875d1"
 SUBSCRIPTION_NAME="monthinformation"
 
 # 設定変数
-RESOURCE_GROUP="dify-production-rg"
-LOCATION="japaneast"
+RESOURCE_GROUP="dify-production-hk-rg"
+LOCATION="eastasia"
 VM_NAME="dify-vm"
-VM_SIZE="Standard_D4s_v3"
+VM_SIZE="Standard_B2s"
 STORAGE_ACCOUNT="difysecurestorage$RANDOM"
 KEYVAULT_NAME="dify-keyvault-$RANDOM"
 VNET_NAME="dify-vnet"
@@ -172,8 +172,20 @@ create_key_vault() {
         --resource-group "$RESOURCE_GROUP" \
         --location "$LOCATION" \
         --enable-rbac-authorization \
-        --enable-soft-delete \
         --enable-purge-protection
+    
+    CURRENT_USER_OID=$(az ad signed-in-user show --query objectId -o tsv 2>/dev/null || echo "1a9ce081-e8c6-4cbe-a914-140a36219e81")
+    if [ -z "$CURRENT_USER_OID" ]; then
+        CURRENT_USER_OID="1a9ce081-e8c6-4cbe-a914-140a36219e81"
+    fi
+    
+    log "Key Vault権限を設定しています..."
+    az role assignment create \
+        --role "Key Vault Secrets Officer" \
+        --assignee "$CURRENT_USER_OID" \
+        --scope "/subscriptions/$SUBSCRIPTION_ID/resourceGroups/$RESOURCE_GROUP/providers/Microsoft.KeyVault/vaults/$KEYVAULT_NAME"
+    
+    sleep 30
     
     # 強力なパスワードの生成
     DB_PASSWORD=$(openssl rand -base64 32)
